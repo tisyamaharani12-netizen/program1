@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksplorasi Jawa Timur</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .gallery {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 10px;
+        }
+        .gallery img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .fact {
+            margin: 20px 0;
+            padding: 10px;
+            background: #e9ecef;
+            border-left: 5px solid #007bff;
+        }
+        #map {
+            width: 100%;
+            height: 400px;
+            border-radius: 8px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Eksplorasi Jawa Timur</h1>
+        <p>Temukan keindahan wisata, budaya, dan sejarah daerah ini!</p>
+    </header>
+    
+    <div class="container">
+        <h2>Galeri Wisata</h2>
+        <div class="gallery">
+            <img src="https://example.com/bromo.jpg" alt="Gunung Bromo" onclick="showFact('Gunung Bromo: Ikon sunrise di Taman Nasional Bromo Tengger Semeru.')">
+            <img src="https://example.com/balekambang.jpg" alt="Pantai Balekambang" onclick="showFact('Pantai Balekambang: Tebing karang spektakuler di Malang.')">
+            <img src="https://example.com/surabaya.jpg" alt="Surabaya" onclick="showFact('Surabaya: Kota metropolitan dengan Monumen Tugu Pahlawan.')">
+            <img src="https://example.com/madura.jpg" alt="Pulau Madura" onclick="showFact('Pulau Madura: Budaya karapan sapi dan pantai indah.')">
+            <img src="https://example.com/reog.jpg" alt="Reog Ponorogo" onclick="showFact('Reog Ponorogo: Tarian tradisional dengan topeng besar.')">
+        </div>
+        
+        <h2>Fakta Menarik</h2>
+        <div id="fact-display" class="fact">
+            Klik gambar di galeri untuk melihat fakta!
+        </div>
+        
+        <h2>Peta Interaktif</h2>
+        <div id="map"></div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Eksplorasi Jawa Timur. Dibuat dengan cinta untuk pendidikan informatika.</p>
+    </footer>
+    
+    <script>
+        function showFact(fact) {
+            document.getElementById('fact-display').innerText = fact;
+        }
+        
+        // Peta sederhana menggunakan Leaflet (pastikan load library)
+        // Tambahkan <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script> di head jika perlu
+        // Untuk demo, ini placeholder; ganti dengan koordinat Jawa Timur
+        var map = L.map('map').setView([-7.7956, 110.3695], 7); // Koordinat pusat Jawa Timur
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        
+        // Tambah marker contoh
+        L.marker([-7.9425, 112.9533]).addTo(map).bindPopup('Gunung Bromo');
+        L.marker([-8.3405, 114.3407]).addTo(map).bindPopup('Pantai Balekambang');
+    </script>
+</body>
+</html>
